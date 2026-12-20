@@ -1,1 +1,499 @@
-
+{
+ "version": 1,
+ "description": "Tavrynexo Repair Studio - leftover detection rules. Paths are templates (%VAR% and * ? wildcards). 'installed' lists name fragments checked against Installed apps: if one matches, the data is treated as in use and is never removed. risk=low is pre-selected, medium/high are never pre-selected.",
+ "rules": [
+  {
+   "id": "vscode",
+   "name": "Visual Studio Code",
+   "category": "dev",
+   "risk": "low",
+   "paths": [
+    "%APPDATA%\\Code\\Cache",
+    "%APPDATA%\\Code\\CachedData",
+    "%APPDATA%\\Code\\CachedExtensionVSIXs",
+    "%APPDATA%\\Code\\logs",
+    "%APPDATA%\\Code\\Crashpad"
+   ],
+   "installed": [
+    "Visual Studio Code"
+   ]
+  },
+  {
+   "id": "vscode-data",
+   "name": "Visual Studio Code (settings & extensions)",
+   "category": "dev",
+   "risk": "medium",
+   "paths": [
+    "%APPDATA%\\Code\\User",
+    "%USERPROFILE%\\.vscode"
+   ],
+   "installed": [
+    "Visual Studio Code"
+   ]
+  },
+  {
+   "id": "vs-cache",
+   "name": "Visual Studio (caches)",
+   "category": "dev",
+   "risk": "low",
+   "paths": [
+    "%LOCALAPPDATA%\\Microsoft\\VisualStudio\\*\\ComponentModelCache",
+    "%LOCALAPPDATA%\\Microsoft\\VisualStudio\\*\\Cache",
+    "%LOCALAPPDATA%\\Microsoft\\VisualStudio\\*\\ImageLibrary"
+   ],
+   "installed": [
+    "Visual Studio"
+   ]
+  },
+  {
+   "id": "vs-roaming",
+   "name": "Visual Studio (user settings)",
+   "category": "dev",
+   "risk": "medium",
+   "paths": [
+    "%APPDATA%\\Microsoft\\VisualStudio\\1*",
+    "%LOCALAPPDATA%\\Microsoft\\VisualStudio\\1*"
+   ],
+   "installed": [
+    "Visual Studio"
+   ]
+  },
+  {
+   "id": "jetbrains",
+   "name": "JetBrains IDEs",
+   "category": "dev",
+   "risk": "medium",
+   "paths": [
+    "%APPDATA%\\JetBrains\\*",
+    "%LOCALAPPDATA%\\JetBrains\\*"
+   ],
+   "installed": [
+    "JetBrains",
+    "IntelliJ",
+    "PyCharm",
+    "WebStorm",
+    "CLion",
+    "Rider",
+    "GoLand",
+    "PhpStorm",
+    "DataGrip",
+    "RubyMine",
+    "Android Studio"
+   ]
+  },
+  {
+   "id": "android-studio",
+   "name": "Android Studio",
+   "category": "dev",
+   "risk": "medium",
+   "paths": [
+    "%LOCALAPPDATA%\\Google\\AndroidStudio*",
+    "%APPDATA%\\Google\\AndroidStudio*"
+   ],
+   "installed": [
+    "Android Studio"
+   ]
+  },
+  {
+   "id": "android-sdk",
+   "name": "Android SDK",
+   "category": "dev",
+   "risk": "high",
+   "paths": [
+    "%LOCALAPPDATA%\\Android\\Sdk"
+   ],
+   "installed": [
+    "Android SDK",
+    "Android Studio"
+   ]
+  },
+  {
+   "id": "android-user",
+   "name": "Android tools user data (AVDs, adb keys)",
+   "category": "dev",
+   "risk": "high",
+   "paths": [
+    "%USERPROFILE%\\.android"
+   ],
+   "installed": [
+    "Android Studio",
+    "Android SDK",
+    "BlueStacks",
+    "Genymotion"
+   ]
+  },
+  {
+   "id": "gradle",
+   "name": "Gradle caches",
+   "category": "dev",
+   "risk": "medium",
+   "paths": [
+    "%USERPROFILE%\\.gradle"
+   ],
+   "installed": [
+    "Gradle",
+    "Android Studio",
+    "IntelliJ"
+   ]
+  },
+  {
+   "id": "maven",
+   "name": "Maven repository",
+   "category": "dev",
+   "risk": "medium",
+   "paths": [
+    "%USERPROFILE%\\.m2"
+   ],
+   "installed": [
+    "Maven",
+    "IntelliJ",
+    "Eclipse"
+   ]
+  },
+  {
+   "id": "nuget",
+   "name": "NuGet packages & caches",
+   "category": "dev",
+   "risk": "medium",
+   "paths": [
+    "%USERPROFILE%\\.nuget\\packages",
+    "%LOCALAPPDATA%\\NuGet\\v3-cache",
+    "%LOCALAPPDATA%\\NuGet\\plugins-cache"
+   ],
+   "installed": [
+    "NuGet",
+    "Visual Studio",
+    ".NET"
+   ]
+  },
+  {
+   "id": "npm-cache",
+   "name": "npm cache",
+   "category": "dev",
+   "risk": "low",
+   "paths": [
+    "%LOCALAPPDATA%\\npm-cache",
+    "%APPDATA%\\npm-cache"
+   ],
+   "installed": [
+    "Node.js"
+   ]
+  },
+  {
+   "id": "yarn-cache",
+   "name": "Yarn cache",
+   "category": "dev",
+   "risk": "low",
+   "paths": [
+    "%LOCALAPPDATA%\\Yarn\\Cache"
+   ],
+   "installed": [
+    "Yarn",
+    "Node.js"
+   ]
+  },
+  {
+   "id": "pip-cache",
+   "name": "pip cache",
+   "category": "dev",
+   "risk": "low",
+   "paths": [
+    "%LOCALAPPDATA%\\pip\\Cache"
+   ],
+   "installed": [
+    "Python"
+   ]
+  },
+  {
+   "id": "docker",
+   "name": "Docker Desktop",
+   "category": "dev",
+   "risk": "medium",
+   "paths": [
+    "%APPDATA%\\Docker",
+    "%LOCALAPPDATA%\\Docker",
+    "%PROGRAMDATA%\\DockerDesktop",
+    "%USERPROFILE%\\.docker"
+   ],
+   "installed": [
+    "Docker"
+   ]
+  },
+  {
+   "id": "rust",
+   "name": "Rust toolchains (rustup, cargo)",
+   "category": "dev",
+   "risk": "high",
+   "paths": [
+    "%USERPROFILE%\\.rustup",
+    "%USERPROFILE%\\.cargo"
+   ],
+   "installed": [
+    "Rust",
+    "Rustup"
+   ]
+  },
+  {
+   "id": "flutter",
+   "name": "Flutter / Dart caches",
+   "category": "dev",
+   "risk": "medium",
+   "paths": [
+    "%LOCALAPPDATA%\\Pub\\Cache",
+    "%USERPROFILE%\\.dart*",
+    "%USERPROFILE%\\.flutter*"
+   ],
+   "installed": [
+    "Flutter",
+    "Dart"
+   ]
+  },
+  {
+   "id": "unity",
+   "name": "Unity Editor & Hub data",
+   "category": "dev",
+   "risk": "medium",
+   "paths": [
+    "%APPDATA%\\Unity",
+    "%LOCALAPPDATA%\\Unity",
+    "%APPDATA%\\UnityHub"
+   ],
+   "installed": [
+    "Unity"
+   ]
+  },
+  {
+   "id": "unreal",
+   "name": "Unreal Engine caches",
+   "category": "dev",
+   "risk": "medium",
+   "paths": [
+    "%LOCALAPPDATA%\\UnrealEngine",
+    "%LOCALAPPDATA%\\UnrealEngineLauncher"
+   ],
+   "installed": [
+    "Unreal",
+    "Epic Games"
+   ]
+  },
+  {
+   "id": "postman",
+   "name": "Postman",
+   "category": "dev",
+   "risk": "medium",
+   "paths": [
+    "%APPDATA%\\Postman",
+    "%LOCALAPPDATA%\\Postman"
+   ],
+   "installed": [
+    "Postman"
+   ]
+  },
+  {
+   "id": "cmake",
+   "name": "CMake user caches",
+   "category": "dev",
+   "risk": "low",
+   "paths": [
+    "%LOCALAPPDATA%\\CMake"
+   ],
+   "installed": [
+    "CMake"
+   ]
+  },
+  {
+   "id": "bluestacks",
+   "name": "BlueStacks",
+   "category": "emulator",
+   "risk": "medium",
+   "paths": [
+    "%PROGRAMDATA%\\BlueStacks*",
+    "%APPDATA%\\BlueStacks*",
+    "%LOCALAPPDATA%\\BlueStacks*",
+    "%USERPROFILE%\\BlueStacks*"
+   ],
+   "installed": [
+    "BlueStacks"
+   ]
+  },
+  {
+   "id": "nox",
+   "name": "NoxPlayer",
+   "category": "emulator",
+   "risk": "medium",
+   "paths": [
+    "%LOCALAPPDATA%\\Nox",
+    "%APPDATA%\\Nox",
+    "%USERPROFILE%\\Nox*"
+   ],
+   "installed": [
+    "Nox"
+   ]
+  },
+  {
+   "id": "ldplayer",
+   "name": "LDPlayer",
+   "category": "emulator",
+   "risk": "medium",
+   "paths": [
+    "%APPDATA%\\leidian*",
+    "%LOCALAPPDATA%\\LDPlayer*",
+    "%PROGRAMDATA%\\LDPlayer*",
+    "%USERPROFILE%\\LDPlayer*"
+   ],
+   "installed": [
+    "LDPlayer"
+   ]
+  },
+  {
+   "id": "memu",
+   "name": "MEmu Play",
+   "category": "emulator",
+   "risk": "medium",
+   "paths": [
+    "%LOCALAPPDATA%\\Microvirt",
+    "%APPDATA%\\Microvirt",
+    "%USERPROFILE%\\MEmu*"
+   ],
+   "installed": [
+    "MEmu",
+    "Microvirt"
+   ]
+  },
+  {
+   "id": "genymotion",
+   "name": "Genymotion",
+   "category": "emulator",
+   "risk": "medium",
+   "paths": [
+    "%LOCALAPPDATA%\\Genymobile",
+    "%APPDATA%\\Genymobile",
+    "%USERPROFILE%\\.Genymobile"
+   ],
+   "installed": [
+    "Genymotion"
+   ]
+  },
+  {
+   "id": "virtualbox",
+   "name": "VirtualBox settings",
+   "category": "emulator",
+   "risk": "medium",
+   "paths": [
+    "%USERPROFILE%\\.VirtualBox"
+   ],
+   "installed": [
+    "VirtualBox"
+   ]
+  },
+  {
+   "id": "vmware",
+   "name": "VMware settings",
+   "category": "emulator",
+   "risk": "medium",
+   "paths": [
+    "%APPDATA%\\VMware",
+    "%LOCALAPPDATA%\\VMware",
+    "%PROGRAMDATA%\\VMware"
+   ],
+   "installed": [
+    "VMware"
+   ]
+  },
+  {
+   "id": "wsa",
+   "name": "Windows Subsystem for Android (user data)",
+   "category": "emulator",
+   "risk": "medium",
+   "paths": [
+    "%LOCALAPPDATA%\\Amazon.com\\Appstore*"
+   ],
+   "installed": [
+    "Windows Subsystem for Android",
+    "Amazon Appstore"
+   ]
+  },
+  {
+   "id": "discord-cache",
+   "name": "Discord caches",
+   "category": "cache",
+   "risk": "low",
+   "paths": [
+    "%APPDATA%\\discord\\Cache",
+    "%APPDATA%\\discord\\Code Cache",
+    "%APPDATA%\\discord\\GPUCache"
+   ],
+   "installed": [
+    "Discord"
+   ]
+  },
+  {
+   "id": "teams-cache",
+   "name": "Microsoft Teams (classic) caches",
+   "category": "cache",
+   "risk": "low",
+   "paths": [
+    "%APPDATA%\\Microsoft\\Teams\\Cache",
+    "%APPDATA%\\Microsoft\\Teams\\Code Cache",
+    "%APPDATA%\\Microsoft\\Teams\\GPUCache",
+    "%APPDATA%\\Microsoft\\Teams\\blob_storage"
+   ],
+   "installed": [
+    "Teams"
+   ]
+  },
+  {
+   "id": "zoom-cache",
+   "name": "Zoom caches",
+   "category": "cache",
+   "risk": "low",
+   "paths": [
+    "%APPDATA%\\Zoom\\logs",
+    "%APPDATA%\\Zoom\\data\\Cache"
+   ],
+   "installed": [
+    "Zoom"
+   ]
+  },
+  {
+   "id": "spotify-cache",
+   "name": "Spotify cache",
+   "category": "cache",
+   "risk": "low",
+   "paths": [
+    "%LOCALAPPDATA%\\Spotify\\Storage",
+    "%LOCALAPPDATA%\\Spotify\\Data"
+   ],
+   "installed": [
+    "Spotify"
+   ]
+  },
+  {
+   "id": "steam-cache",
+   "name": "Steam web & shader caches",
+   "category": "cache",
+   "risk": "low",
+   "paths": [
+    "%LOCALAPPDATA%\\Steam\\htmlcache",
+    "%LOCALAPPDATA%\\Steam\\Logs"
+   ],
+   "installed": [
+    "Steam"
+   ]
+  },
+  {
+   "id": "slack-cache",
+   "name": "Slack caches",
+   "category": "cache",
+   "risk": "low",
+   "paths": [
+    "%APPDATA%\\Slack\\Cache",
+    "%APPDATA%\\Slack\\Code Cache",
+    "%APPDATA%\\Slack\\GPUCache"
+   ],
+   "installed": [
+    "Slack"
+   ]
+  }
+ ]
+}
