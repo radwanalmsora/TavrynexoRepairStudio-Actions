@@ -1,0 +1,36 @@
+#pragma once
+#define IDI_APP         101
+#define IDI_TB_ADD      201
+#define IDI_TB_ANALYZE  202
+#define IDI_TB_REPAIR   203
+#define IDI_TB_SCAN     204
+#define IDI_TB_QUAR     205
+#define IDI_TB_RESTORE  206
+#define IDI_TB_STOP     207
+#define IDI_TB_REPORT   208
+#define IDI_TB_ABOUT    209
+
+#define IDM_ADD         1001
+#define IDM_CLEAR       1002
+#define IDM_OPENOUT     1003
+#define IDM_SAVEREPORT  1004
+#define IDM_EXIT        1005
+#define IDM_ANALYZE     1010
+#define IDM_REPAIR      1011
+#define IDM_SCAN        1012
+#define IDM_QUARANTINE  1013
+#define IDM_RESTORE     1014
+#define IDM_PURGE       1015
+#define IDM_STOP        1016
+#define IDM_SELALL      1017
+#define IDM_RULESINFO   1020
+#define IDM_OPENQ       1021
+#define IDM_LANG_EN     1101
+#define IDM_LANG_AR     1102
+#define IDM_LANG_ES     1103
+#define IDM_LANG_JA     1104
+#define IDM_SIMULATION  1110
+#define IDM_OUT_NEXT    1111
+#define IDM_OUT_CHOOSE  1112
+#define IDM_DROPDAMAGED 1113
+#define IDM_ABOUT       1120

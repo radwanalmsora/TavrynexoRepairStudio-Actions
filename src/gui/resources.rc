@@ -1,0 +1,44 @@
+#include <windows.h>
+#include "resource.h"
+
+IDI_APP        ICON "../../resources/icons/app.ico"
+IDI_TB_ADD     ICON "../../resources/icons/tb_add.ico"
+IDI_TB_ANALYZE ICON "../../resources/icons/tb_analyze.ico"
+IDI_TB_REPAIR  ICON "../../resources/icons/tb_repair.ico"
+IDI_TB_SCAN    ICON "../../resources/icons/tb_scan.ico"
+IDI_TB_QUAR    ICON "../../resources/icons/tb_quarantine.ico"
+IDI_TB_RESTORE ICON "../../resources/icons/tb_restore.ico"
+IDI_TB_STOP    ICON "../../resources/icons/tb_stop.ico"
+IDI_TB_REPORT  ICON "../../resources/icons/tb_report.ico"
+IDI_TB_ABOUT   ICON "../../resources/icons/tb_about.ico"
+
+1 24 "app.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Radwan Almsora"
+            VALUE "FileDescription", "Tavrynexo Repair Studio"
+            VALUE "FileVersion", "1.0.0.0"
+            VALUE "InternalName", "TavrynexoRepairStudio"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Radwan Almsora"
+            VALUE "OriginalFilename", "TavrynexoRepairStudio.exe"
+            VALUE "ProductName", "Tavrynexo Repair Studio"
+            VALUE "ProductVersion", "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
