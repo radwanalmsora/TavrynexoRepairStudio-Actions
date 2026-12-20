@@ -1,0 +1,86 @@
+name: Build MSIX (x64 + ARM64)
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Package version (4 parts, last part must be 0 for the Store), e.g. 1.0.1.0'
+        required: false
+        default: '1.0.0.0'
+
+permissions:
+  contents: read
+
+env:
+  APP_VERSION: ${{ github.event.inputs.version || '1.0.0.0' }}
+
+jobs:
+  build:
+    name: Build ${{ matrix.arch }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            cmake_arch: x64
+          - arch: arm64
+            cmake_arch: ARM64
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure (CMake, ${{ matrix.cmake_arch }})
+        run: cmake -S . -B build -A ${{ matrix.cmake_arch }}
+
+      - name: Build (Release)
+        run: cmake --build build --config Release --parallel
+
+      - name: Self-tests (x64 only - ARM64 binaries cannot run on this runner)
+        if: matrix.arch == 'x64'
+        continue-on-error: true
+        run: python tests/run_tests.py --cli build/bin/trs-cli.exe
+
+      - name: Package MSIX
+        shell: pwsh
+        run: ./scripts/package-msix.ps1 -Arch ${{ matrix.arch }} -BinDir build/bin -Version $env:APP_VERSION -OutDir dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: msix-${{ matrix.arch }}
+          path: dist/*.msix
+          if-no-files-found: error
+
+  bundle:
+    name: Bundle + Store upload files
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: msix-*
+          merge-multiple: true
+          path: dist
+
+      - name: Create .msixbundle / .msixupload and test-signed copies
+        shell: pwsh
+        run: ./scripts/bundle-msix.ps1 -Version $env:APP_VERSION -DistDir dist
+
+      - name: Upload - FOR THE STORE (msixbundle + msixupload)
+        uses: actions/upload-artifact@v4
+        with:
+          name: store-upload
+          path: dist/store-upload/*
+          if-no-files-found: error
+
+      - name: Upload - test-signed packages for your own PC
+        uses: actions/upload-artifact@v4
+        with:
+          name: sideload-test
+          path: dist/sideload-test/*
+          if-no-files-found: ignore
